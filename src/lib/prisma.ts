@@ -1,7 +1,10 @@
 import { PrismaClient } from '@prisma/client';
 
 if (!process.env.DATABASE_URL) {
-  process.env.DATABASE_URL = 'mysql://fallback_user:fallback_pass@127.0.0.1:3306/pa_companion';
+  process.env.DATABASE_URL = 'postgresql://fallback_user:fallback_pass@127.0.0.1:5432/postgres';
+}
+if (!process.env.DIRECT_URL) {
+  process.env.DIRECT_URL = process.env.DATABASE_URL;
 }
 
 const globalForPrisma = global as unknown as { prisma: PrismaClient };
